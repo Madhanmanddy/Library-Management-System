@@ -2,16 +2,34 @@ package com.util;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.util.Properties;
+import java.io.InputStream;
 
 public class DBConnection {
-	public static Connection getConnection() {
+
+    public static Connection getConnection() {
         Connection con = null;
+
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            con = DriverManager.getConnection("jdbc:mysql://localhost:3306/library_db","root","root");
+            Properties props = new Properties();
+            InputStream is = DBConnection.class
+                    .getClassLoader()
+                    .getResourceAsStream("db.properties");
+
+            props.load(is);
+
+            String url = props.getProperty("db.url");
+            String user = props.getProperty("db.username");
+            String pass = props.getProperty("db.password");
+            String driver = props.getProperty("db.driver");
+
+            Class.forName(driver);
+            con = DriverManager.getConnection(url, user, pass);
+
         } catch (Exception e) {
             e.printStackTrace();
         }
+
         return con;
     }
 }

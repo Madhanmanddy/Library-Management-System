@@ -1,1 +1,16 @@
-/build/
+# Database credentials
+db.properties
+
+
+# ===== Eclipse =====
+.classpath
+.project
+.settings/
+
+# ===== Build =====
+bin/
+build/
+target/
+
+# ===== Logs =====
+*.log
